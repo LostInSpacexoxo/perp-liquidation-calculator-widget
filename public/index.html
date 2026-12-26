@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perp liquidation calculator</title>
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      padding: clamp(12px, 4vw, 64px);
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse at 50% 0, #18212d, transparent 75%), #090d13;
+    }
+    perp-liquidation-calculator { width: min(100%, 980px); min-width: 0 }
+    body:has([theme=light]) { background: #e9eef4 }
+    @media (max-width: 560px) { body { padding: 0; align-items: start } }
+  </style>
+</head>
+<body>
+  <perp-liquidation-calculator theme="dark"></perp-liquidation-calculator>
+  <script>
+    const widget = document.querySelector('perp-liquidation-calculator')
+    const params = new URLSearchParams(location.search)
+    if (params.get('theme') === 'light') widget.setAttribute('theme', 'light')
+    if (['localhost','127.0.0.1'].includes(location.hostname) && params.get('offline') !== '1') {
+      widget.setAttribute('endpoint', '/api/snapshot')
+    }
+  </script>
+  <script src="./widget.js"></script>
+</body>
+</html>

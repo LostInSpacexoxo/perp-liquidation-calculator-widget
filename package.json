@@ -25,7 +25,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc -p browser",
-    "build": "tsc && esbuild browser/widget.ts --bundle --target=es2020 --outfile=public/widget.js",
+    "build": "tsc && esbuild browser/widget.ts --bundle --target=es2020 --loader:.css=text --outfile=public/widget.js",
     "lint": "biome lint src browser scripts test",
     "test": "npm run build && node --test test/*.test.mjs",
     "test:live": "node test/live.mjs",
@@ -48,7 +48,7 @@
     "@biomejs/biome": "^2.6.12",
     "@types/node": "^20.19.43",
     "esbuild": "^0.28.2",
-    "linkedom": "^0.18.15",
+    "jsdom": "^26.1.0",
     "typescript": "^5.9.3"
   }
 }
