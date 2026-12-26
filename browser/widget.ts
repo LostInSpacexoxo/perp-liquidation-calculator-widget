@@ -7,6 +7,7 @@ class PerpLiquidationCalculator extends HTMLElement {
   private root = this.attachShadow({ mode: 'open' })
   private quote = sample('binance', 'BTC')
   private request?: AbortController
+  private mounted = false
   private long = true
   private cross = false
   private usd = true
@@ -77,14 +78,17 @@ class PerpLiquidationCalculator extends HTMLElement {
     }
   }
   connectedCallback() {
+    this.mounted = true
     this.themeIcon()
     this.load()
   }
   disconnectedCallback() {
+    this.mounted = false
     this.request?.abort()
   }
   attributeChangedCallback(name: string) {
-    if (!this.isConnected) return
+    // During element upgrade, existing attributes fire before connectedCallback.
+    if (!this.mounted) return
     if (name === 'theme') this.themeIcon()
     else this.load()
   }

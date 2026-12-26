@@ -249,6 +249,7 @@
       __publicField(this, "root", this.attachShadow({ mode: "open" }));
       __publicField(this, "quote", sample("binance", "BTC"));
       __publicField(this, "request");
+      __publicField(this, "mounted", false);
       __publicField(this, "long", true);
       __publicField(this, "cross", false);
       __publicField(this, "usd", true);
@@ -315,14 +316,16 @@
       this.el(id).textContent = value;
     }
     connectedCallback() {
+      this.mounted = true;
       this.themeIcon();
       this.load();
     }
     disconnectedCallback() {
+      this.mounted = false;
       this.request?.abort();
     }
     attributeChangedCallback(name) {
-      if (!this.isConnected) return;
+      if (!this.mounted) return;
       if (name === "theme") this.themeIcon();
       else this.load();
     }

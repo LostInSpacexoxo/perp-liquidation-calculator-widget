@@ -5,13 +5,15 @@ import { JSDOM } from 'jsdom'
 import { sample } from '../dist/markets.js'
 
 const bundle = await readFile('public/widget.js', 'utf8')
-function setup(t, fetch) {
+function setup(t, fetch, endpoint) {
   const dom = new JSDOM('<perp-liquidation-calculator></perp-liquidation-calculator>', {
     runScripts: 'outside-only',
     url: 'http://localhost/',
   })
   const { window } = dom
   t.after(() => window.close())
+  if (endpoint)
+    window.document.querySelector('perp-liquidation-calculator').setAttribute('endpoint', endpoint)
   window.fetch = fetch
   window.eval(bundle)
   window.eval(bundle)
@@ -105,4 +107,19 @@ test('live refresh respects overrides, ignores stale data, and recovers offline'
   await flush()
   assert.equal(el('status').textContent, 'Offline · sample data')
   assert.equal(el('entry').value, '3521.46')
+})
+
+test('upgrading a connected element with an existing endpoint reads only once', async (t) => {
+  let count = 0
+  const { el } = setup(
+    t,
+    async () => {
+      count++
+      return { ok: true, json: async () => ({ quotes: [sample('binance', 'BTC')] }) }
+    },
+    '/api/snapshot',
+  )
+  await flush()
+  assert.equal(el('status').textContent, 'Live snapshot')
+  assert.equal(count, 1)
 })
