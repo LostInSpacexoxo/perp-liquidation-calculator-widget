@@ -112,7 +112,7 @@ for (const exchange of exchanges) {
       let body = ''
       for await (const chunk of req) body += chunk
       const path =
-        req.url.split('?')[0] + (exchange === 'coinbase' ? '/' + JSON.parse(body).method : '')
+        req.url.split('?')[0] + (exchange === 'coinbase' ? `/${JSON.parse(body).method}` : '')
       requests.push({ path, body, url: req.url, headers: req.headers, method: req.method })
       res.setHeader('content-type', 'application/json')
       res.end(JSON.stringify(fixtures[exchange][path] ?? {}))

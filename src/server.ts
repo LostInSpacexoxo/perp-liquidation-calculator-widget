@@ -19,6 +19,7 @@ export function createWidgetServer(load: typeof snapshot = snapshot) {
     if (req.method !== 'GET') return fail(405, 'GET only')
     if (req.headers.authorization || req.headers['x-api-key'])
       return fail(400, 'Public requests only')
+    if (!req.url?.startsWith('/')) return fail(400, 'Invalid path')
     const { pathname, searchParams } = new URL(`http://localhost${req.url}`)
     try {
       if (pathname === '/api/snapshot') {
@@ -42,7 +43,7 @@ export function createWidgetServer(load: typeof snapshot = snapshot) {
       }
       const file = assets.get(pathname)
       if (!file) return fail(404, 'Not found')
-      const data = await readFile(new URL('../public/' + file, import.meta.url))
+      const data = await readFile(new URL(`../public/${file}`, import.meta.url))
       res.setHeader(
         'Content-Type',
         file.endsWith('.js') ? 'text/javascript; charset=utf-8' : 'text/html; charset=utf-8',

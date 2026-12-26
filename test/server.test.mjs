@@ -32,7 +32,7 @@ test('static demo, exact routes, filter validation, error isolation', async (t) 
     'key=',
     'symbol=ETH&symbol=BTC',
   ]) {
-    assert.equal((await get('/api/snapshot?' + query)).status, 400)
+    assert.equal((await get(`/api/snapshot?${query}`)).status, 400)
   }
   assert.equal(calls.length, 0)
   const res = await get('/api/snapshot?exchange=okx,gateio,okx&symbol=eth')
