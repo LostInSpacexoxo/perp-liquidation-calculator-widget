@@ -1,0 +1,54 @@
+{
+  "name": "perp-liquidation-calculator-widget",
+  "version": "0.1.0",
+  "description": "Embeddable linear perpetual margin and liquidation estimator with keyless Siebly SDK snapshots",
+  "repository": "github:LostInSpacexoxo/perp-liquidation-calculator-widget",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./widget.js": "./public/widget.js",
+    "./demo.html": "./public/index.html"
+  },
+  "files": [
+    "dist",
+    "public"
+  ],
+  "bin": {
+    "perp-liq-widget": "dist/cli.js"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc -p browser",
+    "build": "tsc && esbuild browser/widget.ts --bundle --target=es2020 --outfile=public/widget.js",
+    "lint": "biome lint src browser scripts test",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "test:live": "node test/live.mjs",
+    "verify:package": "npm run build && node scripts/verify.mjs",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "@siebly/htx-api": "1.2.1",
+    "@siebly/hyperliquid-api": "1.2.0",
+    "@siebly/kraken-api": "1.3.1",
+    "binance": "3.9.0",
+    "bitget-api": "3.4.1",
+    "bybit-api": "4.10.2",
+    "coinbase-api": "1.6.0",
+    "gateio-api": "1.9.0",
+    "kucoin-api": "2.8.1",
+    "okx-api": "3.4.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^20.19.43",
+    "esbuild": "^0.28.2",
+    "linkedom": "^0.18.15",
+    "typescript": "^5.9.3"
+  }
+}
